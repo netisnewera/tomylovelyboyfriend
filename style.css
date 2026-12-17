@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: #f782e3;
+  font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Окно Windows */
+.win-window {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45);
+  width: 100%;
+  max-width: 370px;
+  padding: 3px;
+}
+
+.win-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.win-close {
+  background: #c0c0c0;
+  color: black;
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.win-body {
+  padding: 18px 14px;
+  color: #000;
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.error-icon {
+  width: 36px;
+  height: 36px;
+  background: #ff0000;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  flex-shrink: 0;
+  border: 2px solid #800000;
+  box-shadow: 1px 1px 0 #fff;
+}
+
+.final-icon {
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.error-text {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.center-box {
+  text-align: center;
+}
+
+/* Кнопки Windows */
+.win-btn {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #000;
+  cursor: pointer;
+  min-width: 95px;
+  text-align: center;
+}
+
+.win-btn:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding: 10px 17px 8px 19px;
+}
+
+/* Сцена 1: Убегающая кнопка */
+.btn-arena {
+  position: relative;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+#btnNo {
+  transition: transform 0.15s ease;
+}
+
+/* Сцена 2: Надувание шарика */
+.stage2-box {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: #e8e8e8;
+  border: 2px inset #fff;
+  padding: 12px;
+  height: 185px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.heart-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 170px;
+  height: 100%;
+}
+
+#heartSvg {
+  transform: scale(0.35);
+  transform-origin: bottom center;
+  transition: transform 0.15s ease-out;
+}
+
+.pump-btn {
+  min-width: 80px;
+  padding: 14px 10px;
+  font-weight: bold;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 14px;
+  background: #fff;
+  border: 1px inset #808080;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #000080;
+  width: 25%;
+  transition: width 0.15s;
+}
+
+/* Сцена 3: До Луны и обратно */
+.space-box {
+  background: #0b0d21;
+  border: 2px inset #fff;
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  color: white;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  opacity: 0.6;
+}
+
+.moon {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  background: #fdf5a6;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #fdf5a6;
+}
+
+.earth {
+  position: absolute;
+  bottom: -25px;
+  left: -20px;
+  width: 110px;
+  height: 60px;
+  background: #2e8b57;
+  border-radius: 50%;
+  border-top: 3px solid #4da6ff;
+}
+
+.couple-fly {
+  position: absolute;
+  bottom: 22px;
+  left: 16px;
+  transition: all 0.35s ease;
+}
+
+.hidden {
+  display: none !important;
+}
