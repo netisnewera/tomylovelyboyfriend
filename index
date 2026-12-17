@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Системное сообщение ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- КВЕСТ 1 -->
+  <div class="win-window" id="quest1">
+    <div class="win-titlebar">
+      <span>Критическая ошибка ❤️</span>
+      <div class="win-close">×</div>
+    </div>
+    <div class="win-body">
+      <div class="error-header">
+        <div class="error-icon">!</div>
+        <div class="error-text">Обнаружен важный вопрос:<br><b>Ты меня любишь?</b></div>
+      </div>
+      <div class="btn-arena" id="arena">
+        <button class="win-btn" id="btnYes" onclick="goQuest2()">Да</button>
+        <button class="win-btn" id="btnNo" onclick="handleNoClick()">Нет</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- КВЕСТ 2 -->
+  <div class="win-window hidden" id="quest2">
+    <div class="win-titlebar">
+      <span>Переполнение памяти ❤️</span>
+      <div class="win-close">×</div>
+    </div>
+    <div class="win-body">
+      <div class="error-header">
+        <div class="error-icon">!</div>
+        <div class="error-text">Моя любовь к тебе <b>воооот такая большая!</b><br><small>(Жми «Надуть», чтобы не сдулось!)</small></div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="heartProgress"></div>
+      </div>
+
+      <div class="stage2-box">
+        <!-- Стикман снизу надувает -->
+        <svg width="75" height="110" viewBox="0 0 80 120">
+          <circle cx="30" cy="35" r="14" fill="none" stroke="#000" stroke-width="3"/>
+          <circle cx="38" cy="38" r="4" fill="#ff9999"/>
+          <line x1="30" y1="49" x2="30" y2="85" stroke="#000" stroke-width="3"/>
+          <line x1="30" y1="60" x2="55" y2="52" stroke="#000" stroke-width="3"/>
+          <line x1="30" y1="85" x2="18" y2="115" stroke="#000" stroke-width="3"/>
+          <line x1="30" y1="85" x2="42" y2="115" stroke="#000" stroke-width="3"/>
+          <line x1="43" y1="36" x2="75" y2="36" stroke="#555" stroke-width="2"/>
+        </svg>
+
+        <!-- Красный шарик-сердечко -->
+        <div class="heart-wrap">
+          <svg id="heartSvg" width="110" height="100" viewBox="0 0 100 90">
+            <path d="M50 85 C50 85 10 55 10 30 C10 15 22 5 35 5 C43 5 50 12 50 18 C50 12 57 5 65 5 C78 5 90 15 90 30 C90 55 50 85 50 85 Z" fill="#e60026" stroke="#800000" stroke-width="2"/>
+            <ellipse cx="28" cy="24" rx="5" ry="9" transform="rotate(-25 28 24)" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+        </div>
+
+        <!-- Кнопка сбоку -->
+        <button class="win-btn pump-btn" onclick="pumpHeart()">Надуть!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- КВЕСТ 3 -->
+  <div class="win-window hidden" id="quest3">
+    <div class="win-titlebar">
+      <span>Космическая ошибка 🚀</span>
+      <div class="win-close">×</div>
+    </div>
+    <div class="win-body">
+      <div class="error-header">
+        <div class="error-icon">!</div>
+        <div class="error-text" id="spaceText">Наша любовь — <b>до Луны и обратно!</b><br><small>Нажимай кнопку, чтобы пролететь весь путь</small></div>
+      </div>
+
+      <div class="space-box">
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="earth"></div>
+
+        <!-- Два стикмана держатся за руки -->
+        <div class="couple-fly" id="couple">
+          <svg width="76" height="65" viewBox="0 0 90 75">
+            <!-- Стикман 1 (Парень) -->
+            <circle cx="25" cy="18" r="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <line x1="25" y1="27" x2="25" y2="50" stroke="#fff" stroke-width="2.5"/>
+            <line x1="25" y1="35" x2="12" y2="44" stroke="#fff" stroke-width="2.5"/>
+            <line x1="25" y1="50" x2="16" y2="68" stroke="#fff" stroke-width="2.5"/>
+            <line x1="25" y1="50" x2="32" y2="68" stroke="#fff" stroke-width="2.5"/>
+
+            <!-- Руки вместе -->
+            <line x1="25" y1="36" x2="60" y2="36" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="42" cy="31" r="4" fill="#ff4d6d"/>
+
+            <!-- Стикман 2 (Девушка) -->
+            <circle cx="60" cy="18" r="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <polygon points="64,8 70,5 68,12" fill="#ff4d6d"/>
+            <line x1="60" y1="27" x2="60" y2="50" stroke="#fff" stroke-width="2.5"/>
+            <line x1="60" y1="35" x2="73" y2="44" stroke="#fff" stroke-width="2.5"/>
+            <line x1="60" y1="50" x2="52" y2="68" stroke="#fff" stroke-width="2.5"/>
+            <line x1="60" y1="50" x2="68" y2="68" stroke="#fff" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="center-box">
+        <button class="win-btn" id="flyBtn" onclick="flyStep()">Лететь к Луне! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФИНАЛЬНОЕ ОКНО -->
+  <div class="win-window hidden" id="finalWin">
+    <div class="win-titlebar">
+      <span>Успешно! ❤️</span>
+      <div class="win-close">×</div>
+    </div>
+    <div class="win-body">
+      <div class="error-header">
+        <div class="final-icon">💖</div>
+        <div class="error-text">
+          <b>Проверка пройдена на 100%!</b><br><br>
+          Спасибо, что ты есть. Я тебя очень сильно люблю!
+        </div>
+      </div>
+      <div class="center-box">
+        <button class="win-btn" onclick="location.reload()">Пройти ещё раз</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
